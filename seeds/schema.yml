@@ -1,0 +1,17 @@
+version: 2
+
+seeds:
+  - name: sample_events
+    description: "Tiny made-up fixture in the REES46 schema so CI can run dbt without downloading data. Not real data."
+    config:
+      column_types:
+        # keep the time as text, staging does the parsing
+        event_time: varchar
+        event_type: varchar
+        product_id: bigint
+        category_id: bigint
+        category_code: varchar
+        brand: varchar
+        price: double
+        user_id: bigint
+        user_session: varchar

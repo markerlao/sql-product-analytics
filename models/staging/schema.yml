@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_events
+    description: "One row per unique event, with types cleaned up."
+    columns:
+      - name: event_at
+        data_tests:
+          - not_null
+      - name: event_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['view', 'cart', 'remove_from_cart', 'purchase']
+      - name: product_id
+        data_tests:
+          - not_null
+      - name: user_id
+        data_tests:
+          - not_null
+      - name: session_id
+        data_tests:
+          - not_null
